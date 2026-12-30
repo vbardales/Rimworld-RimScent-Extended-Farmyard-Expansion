@@ -45,6 +45,12 @@ $lf = Get-Content (Join-Path $mod 'LoadFolders.xml') -Raw -Encoding UTF8
 Assert-True ($lf -match '<li IfModActive="sarg.rimbees">Bees</li>') 'Bees folder gated by sarg.rimbees'
 Assert-True ($lf -match '<li IfModActive="det\.sbcuisine">StonebornHive</li>') 'StonebornHive folder gated by det.sbcuisine'
 
+# Bees patch covers beehouses, wild hives (plants and harvested), honey and beeswax in both branches.
+$beesPatch = Get-Content (Join-Path $mod 'Bees/Patches/Bees.xml') -Raw -Encoding UTF8
+foreach ($target in 'RB_Beehouse', 'RB_Plant_Hive_Temperate', 'RB_WildHive_Temperate', 'RB_BaseHoney', 'RB_Beeswax') {
+    Assert-True (([regex]::Matches($beesPatch, "defName=`"$target`"")).Count -eq 4) "Bees patch targets $target in both conditional branches"
+}
+
 # Optional compat: the one patched third-party mod, Vanilla Traits Expanded.
 $oc = Get-Content (Join-Path $mod 'About/OptionalCompat.xml') -Raw -Encoding UTF8
 Assert-True ($oc -match 'vanillaexpanded\.vanillatraitsexpanded') 'OptionalCompat declares Vanilla Traits Expanded'
